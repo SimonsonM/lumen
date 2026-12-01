@@ -156,7 +156,7 @@ Add to crontab:
 Run the test suite:
 
 ```bash
-cd /home/mike/lumen
+cd lumen
 python -m pytest tests/ -v
 ```
 

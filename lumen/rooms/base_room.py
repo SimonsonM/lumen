@@ -1,7 +1,7 @@
 """Base room class for Lumen expert rooms."""
 
 from abc import ABC, abstractmethod
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 
 class BaseRoom(ABC):

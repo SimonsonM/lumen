@@ -16,7 +16,7 @@ Config via environment variables (loaded from .env):
 
 import os
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -77,7 +77,7 @@ class VaultMirror:
         try:
             dt = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
         except Exception:
-            dt = datetime.utcnow()
+            dt = datetime.now(timezone.utc)
         stamp = dt.strftime("%Y-%m-%dT%H%M")
         short_id = (session_id or "")[:8]
         filename = f"{stamp}-{short_id}.md"

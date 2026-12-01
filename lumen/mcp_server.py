@@ -1,6 +1,5 @@
 """Lumen MCP Server - FastMCP server exposing Lumen to other agents."""
 
-import os
 import sys
 from pathlib import Path
 from typing import Optional

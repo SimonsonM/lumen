@@ -2,9 +2,8 @@
 
 import sys
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Optional
 
 
 class SessionLogger:
@@ -14,7 +13,7 @@ class SessionLogger:
 
     def __init__(self):
         self.session_id = str(uuid.uuid4())
-        self.timestamp = datetime.utcnow().isoformat()
+        self.timestamp = datetime.now(timezone.utc).isoformat()
         self.content = ""
 
     def from_stdin(self) -> str:

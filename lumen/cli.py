@@ -1,9 +1,5 @@
 """Lumen CLI - Query interface for Lumen memory system."""
 
-import sys
-import uuid
-from datetime import datetime
-from pathlib import Path
 from typing import Optional
 
 import click
@@ -16,7 +12,6 @@ from lumen.synthesizer import SonnetSynthesizer
 from lumen.router import ExpertRouter
 from lumen.chroma_writer import ChromaWriter
 from lumen.vault_mirror import VaultMirror
-from lumen.rooms import ALL_ROOMS
 
 load_dotenv()
 

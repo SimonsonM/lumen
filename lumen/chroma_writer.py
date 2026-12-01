@@ -2,8 +2,7 @@
 
 import os
 import uuid
-from datetime import datetime
-from pathlib import Path
+from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
 import chromadb
@@ -34,7 +33,6 @@ class ChromaWriter:
     def _embed_text(self, text: str) -> List[float]:
         """Generate embedding using nomic-embed-text via Ollama."""
         import requests
-        import json
         
         ollama_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
         
@@ -62,7 +60,7 @@ class ChromaWriter:
         collection = self._get_or_create_collection(room.collection_name)
         
         doc_id = str(uuid.uuid4())
-        timestamp = datetime.utcnow().isoformat()
+        timestamp = datetime.now(timezone.utc).isoformat()
         
         content = self._build_document_content(synthesized)
         
